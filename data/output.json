@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T03:55:02-04:00",
+  "updated_at": "2026-12-06T04:00:02-04:00",
   "bcv": {
     "usd_ves": 936.3518,
     "eur_ves": 1013.25437333,
@@ -8,28 +8,28 @@
   "binance_prices": {
     "buy_now": {
       "count": 100,
-      "median": 1097.996,
-      "average": 1097.29466,
+      "median": 1097.9,
+      "average": 1097.06523,
       "min": 1089.9,
       "max": 1100.0
     },
     "sell_now": {
       "count": 100,
-      "median": 1080.1105,
-      "average": 1080.95638,
+      "median": 1080.1115,
+      "average": 1080.97615,
       "min": 1075.0,
       "max": 1094.0
     },
     "day_avg": {
-      "count": 39,
-      "buy_avg": 1096.6915384615386,
-      "sell_avg": 1082.927846153846,
+      "count": 40,
+      "buy_avg": 1096.72175,
+      "sell_avg": 1082.8574375,
       "buy_min": 1095.775,
       "buy_max": 1097.999,
       "sell_min": 1080.0145,
       "sell_max": 1085.763,
       "first_sample_at": "2026-12-06T00:00:06-04:00",
-      "last_sample_at": "2026-12-06T03:55:05-04:00"
+      "last_sample_at": "2026-12-06T04:00:05-04:00"
     }
   },
   "top_ads": {
@@ -363,11 +363,11 @@
       "date": "2026-12-06",
       "bcv_usd_ves": "936.3518",
       "bcv_eur_ves": "1013.25437333",
-      "usdt_buy_avg": "1096.6915384615386",
-      "usdt_sell_avg": "1082.927846153846",
-      "samples_count": "39",
+      "usdt_buy_avg": "1096.72175",
+      "usdt_sell_avg": "1082.8574375",
+      "samples_count": "40",
       "first_sample_at": "2026-12-06T00:00:06-04:00",
-      "last_sample_at": "2026-12-06T03:55:05-04:00"
+      "last_sample_at": "2026-12-06T04:00:05-04:00"
     }
   ],
   "change": {
@@ -375,7 +375,7 @@
       "pct": 0.09298950626410085
     },
     "usdt_buy_avg": {
-      "pct": -0.16637498405691328
+      "pct": -0.16362477828242936
     }
   },
   "chart": {
@@ -515,7 +515,7 @@
   "warning": null,
   "error": null,
   "brecha": {
-    "now_pct": 17.263191035676982,
-    "day_avg_pct": 17.12387784821245
+    "now_pct": 17.252938478892236,
+    "day_avg_pct": 17.127104363979427
   }
 }
