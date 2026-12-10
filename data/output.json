@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T00:15:02-04:00",
+  "updated_at": "2026-12-10T00:20:03-04:00",
   "bcv": {
     "usd_ves": 938.4037,
     "eur_ves": 1021.45242745,
@@ -9,27 +9,27 @@
     "buy_now": {
       "count": 100,
       "median": 1109.0,
-      "average": 1108.92195,
+      "average": 1108.82265,
       "min": 1088.0,
-      "max": 1110.0
+      "max": 1109.996
     },
     "sell_now": {
       "count": 100,
       "median": 1100.5,
-      "average": 1101.14939,
-      "min": 1099.0,
+      "average": 1101.20423,
+      "min": 1099.144,
       "max": 1110.0
     },
     "day_avg": {
-      "count": 3,
+      "count": 4,
       "buy_avg": 1109.0,
-      "sell_avg": 1100.517,
+      "sell_avg": 1100.5127499999999,
       "buy_min": 1109.0,
       "buy_max": 1109.0,
       "sell_min": 1100.5,
       "sell_max": 1100.551,
       "first_sample_at": "2026-12-10T00:00:06-04:00",
-      "last_sample_at": "2026-12-10T00:15:06-04:00"
+      "last_sample_at": "2026-12-10T00:20:06-04:00"
     }
   },
   "top_ads": {
@@ -364,10 +364,10 @@
       "bcv_usd_ves": "938.4037",
       "bcv_eur_ves": "1021.45242745",
       "usdt_buy_avg": "1109.0",
-      "usdt_sell_avg": "1100.517",
-      "samples_count": "3",
+      "usdt_sell_avg": "1100.5127499999999",
+      "samples_count": "4",
       "first_sample_at": "2026-12-10T00:00:06-04:00",
-      "last_sample_at": "2026-12-10T00:15:06-04:00"
+      "last_sample_at": "2026-12-10T00:20:06-04:00"
     }
   ],
   "change": {
