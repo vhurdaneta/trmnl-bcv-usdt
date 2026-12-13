@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T00:05:02-04:00",
+  "updated_at": "2026-12-13T00:10:02-04:00",
   "bcv": {
     "usd_ves": 939.5581,
     "eur_ves": 1013.58588269,
@@ -8,28 +8,28 @@
   "binance_prices": {
     "buy_now": {
       "count": 100,
-      "median": 1100.894,
-      "average": 1100.64973,
+      "median": 1100.9,
+      "average": 1100.72239,
       "min": 1097.999,
       "max": 1102.0
     },
     "sell_now": {
       "count": 100,
-      "median": 1090.4,
-      "average": 1090.61874,
-      "min": 1087.3,
+      "median": 1091.0,
+      "average": 1090.78592,
+      "min": 1087.65,
       "max": 1096.666
     },
     "day_avg": {
-      "count": 1,
-      "buy_avg": 1100.229,
-      "sell_avg": 1090.25,
+      "count": 2,
+      "buy_avg": 1100.5645,
+      "sell_avg": 1090.625,
       "buy_min": 1100.229,
-      "buy_max": 1100.229,
+      "buy_max": 1100.9,
       "sell_min": 1090.25,
-      "sell_max": 1090.25,
+      "sell_max": 1091.0,
       "first_sample_at": "2026-12-13T00:00:06-04:00",
-      "last_sample_at": "2026-12-13T00:00:06-04:00"
+      "last_sample_at": "2026-12-13T00:10:05-04:00"
     }
   },
   "top_ads": {
@@ -46,8 +46,8 @@
       },
       {
         "price": 1098.0,
-        "min": 500000.0,
-        "max": 5100000.0
+        "min": 10980.0,
+        "max": 16470.0
       }
     ],
     "sell": [
@@ -363,11 +363,11 @@
       "date": "2026-12-13",
       "bcv_usd_ves": "939.5581",
       "bcv_eur_ves": "1013.58588269",
-      "usdt_buy_avg": "1100.229",
-      "usdt_sell_avg": "1090.25",
-      "samples_count": "1",
+      "usdt_buy_avg": "1100.5645",
+      "usdt_sell_avg": "1090.625",
+      "samples_count": "2",
       "first_sample_at": "2026-12-13T00:00:06-04:00",
-      "last_sample_at": "2026-12-13T00:00:06-04:00"
+      "last_sample_at": "2026-12-13T00:10:05-04:00"
     }
   ],
   "change": {
@@ -375,7 +375,7 @@
       "pct": 0.02499671838225988
     },
     "usdt_buy_avg": {
-      "pct": -0.09321529838883982
+      "pct": -0.06275007136121045
     }
   },
   "chart": {
@@ -515,7 +515,7 @@
   "warning": null,
   "error": null,
   "brecha": {
-    "now_pct": 17.171466032808407,
-    "day_avg_pct": 17.10068807878939
+    "now_pct": 17.17210463088979,
+    "day_avg_pct": 17.13639635483958
   }
 }
