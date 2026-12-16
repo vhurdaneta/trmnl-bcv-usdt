@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T05:50:03-04:00",
+  "updated_at": "2026-12-16T05:55:02-04:00",
   "bcv": {
     "usd_ves": 939.7554,
     "eur_ves": 1009.71079197,
@@ -8,16 +8,16 @@
   "binance_prices": {
     "buy_now": {
       "count": 100,
-      "median": 1063.8494999999998,
-      "average": 1063.13371,
+      "median": 1063.29,
+      "average": 1062.90197,
       "min": 1058.98,
-      "max": 1065.0
+      "max": 1064.998
     },
     "sell_now": {
       "count": 100,
-      "median": 1052.5,
-      "average": 1052.90993,
-      "min": 1050.0,
+      "median": 1053.0,
+      "average": 1053.19147,
+      "min": 1050.032,
       "max": 1076.0
     },
     "day_avg": {
@@ -515,7 +515,7 @@
   "warning": null,
   "error": null,
   "brecha": {
-    "now_pct": 13.204936092945015,
+    "now_pct": 13.145399324121994,
     "day_avg_pct": 13.117211752040028
   }
 }
