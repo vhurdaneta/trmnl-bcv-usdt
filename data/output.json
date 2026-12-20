@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T05:05:02-04:00",
+  "updated_at": "2026-12-20T05:10:02-04:00",
   "bcv": {
     "usd_ves": 947.4028,
     "eur_ves": 1011.44722928,
@@ -8,28 +8,28 @@
   "binance_prices": {
     "buy_now": {
       "count": 100,
-      "median": 1105.0,
-      "average": 1104.93988,
+      "median": 1105.705,
+      "average": 1105.07256,
       "min": 1100.0,
-      "max": 1107.0
+      "max": 1107.498
     },
     "sell_now": {
       "count": 100,
       "median": 1089.255,
-      "average": 1089.13483,
+      "average": 1089.34143,
       "min": 1085.0,
       "max": 1096.0
     },
     "day_avg": {
-      "count": 42,
-      "buy_avg": 1104.8009761904761,
-      "sell_avg": 1090.712392857143,
+      "count": 43,
+      "buy_avg": 1104.822,
+      "sell_avg": 1090.6785,
       "buy_min": 1103.0,
-      "buy_max": 1105.45,
+      "buy_max": 1105.705,
       "sell_min": 1087.8555000000001,
       "sell_max": 1093.0,
       "first_sample_at": "2026-12-20T00:00:06-04:00",
-      "last_sample_at": "2026-12-20T05:00:06-04:00"
+      "last_sample_at": "2026-12-20T05:10:05-04:00"
     }
   },
   "top_ads": {
@@ -363,11 +363,11 @@
       "date": "2026-12-20",
       "bcv_usd_ves": "947.4028",
       "bcv_eur_ves": "1011.44722928",
-      "usdt_buy_avg": "1104.8009761904761",
-      "usdt_sell_avg": "1090.712392857143",
-      "samples_count": "42",
+      "usdt_buy_avg": "1104.822",
+      "usdt_sell_avg": "1090.6785",
+      "samples_count": "43",
       "first_sample_at": "2026-12-20T00:00:06-04:00",
-      "last_sample_at": "2026-12-20T05:00:06-04:00"
+      "last_sample_at": "2026-12-20T05:10:05-04:00"
     }
   ],
   "change": {
@@ -375,7 +375,7 @@
       "pct": 0.7049966708136185
     },
     "usdt_buy_avg": {
-      "pct": 0.028001637252762054
+      "pct": 0.029905120050825212
     }
   },
   "chart": {
@@ -515,7 +515,7 @@
   "warning": null,
   "error": null,
   "brecha": {
-    "now_pct": 16.63465634680413,
-    "day_avg_pct": 16.61364904035287
+    "now_pct": 16.709070313070637,
+    "day_avg_pct": 16.61586813971839
   }
 }
