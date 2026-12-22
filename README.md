@@ -1,179 +1,95 @@
-# 📟 TRMNL BCV x USDT
+# TRMNL · BCV × USDT
 
-> Plugin para dispositivos [TRMNL](https://usetrmnl.com) que muestra en tiempo real las tasas de cambio del **Banco Central de Venezuela (BCV)** y el mercado **P2P de Binance (USDT/VES)**, incluyendo la brecha cambiaria y tendencias históricas.
+Pantalla de tinta electrónica para comparar las tasas oficiales USD/VES y EUR/VES del Banco Central de Venezuela con las ofertas de USDT/VES en Binance P2P. Muestra la brecha porcentual, el promedio diario y la evolución de los últimos 30 días.
 
----
+![Vista del tablero de tasas](assets/preview.png)
 
-## 📸 Vista previa
+## Cómo llega el dato a la pantalla
 
-![BCV x USDT Plugin](assets/preview.png)
+Desde el 26 de noviembre de 2026, el cálculo periódico se ejecuta en AWS Lightsail. GitHub Actions fue el programador anterior. GitHub sigue alojando el archivo que consulta TRMNL.
 
----
+1. En Lightsail, cron inicia el script de automatización cada cinco minutos.
+2. El programa de cálculo genera [data/output.json](data/output.json) y mantiene el historial de tasas y muestras.
+3. El script de Lightsail sincroniza el repositorio con `git pull`, ejecuta `fetch_rates.py`, prepara los datos con `git add`, crea un commit y ejecuta `git push` hacia GitHub. El archivo que lee la pantalla es `data/output.json` de la rama `master`.
+4. TRMNL consulta la URL pública mediante HTTP GET con la estrategia **Polling**. El intervalo de refresco de la pantalla se configura por separado.
 
-## ✨ Funcionalidades
+La hora de ejecución, la publicación en GitHub y el refresco del dispositivo pueden diferir. Una ejecución reciente tampoco implica que el BCV haya publicado una tasa nueva.
 
-- **Tasa BCV oficial** — USD/VES y EUR/VES scrapeados directamente de [bcv.org.ve](https://www.bcv.org.ve)
-- **Binance P2P** — Mediana y promedio de los **100 primeros anuncios** de compra y venta de USDT/VES
-- **Brecha cambiaria %** — Diferencia entre el USDT P2P y la tasa BCV oficial
-- **Promedio del día** — Acumula muestras de Binance a lo largo del día para un promedio más representativo
-- **Historial y gráfica** — Tendencia de BCV, USDT y brecha % de los últimos 30 días
-- **Cambio % vs última tasa diferente** — El BCV no cambia todos los días; el porcentaje se calcula contra la última tasa realmente distinta
-- **Actualización automática** — GitHub Actions corre cada ~5 minutos sin necesidad de servidor propio
+## Usar el plugin en TRMNL
 
----
+Crea un plugin privado con estos ajustes.
 
-## 🏗️ Arquitectura
-
-```
-GitHub Actions (cada ~5 min)
-    └── fetch_rates.py
-            ├── Consulta BCV (solo entre 3AM–8AM VET)
-            ├── Consulta Binance P2P (100 anuncios BUY + SELL)
-            ├── Actualiza data/rates_history.csv
-            ├── Actualiza data/binance_samples.csv
-            └── Genera data/output.json
-                    └── TRMNL lee el JSON via Polling URL
-```
-
-### Archivos principales
-
-| Archivo | Descripción |
+| Ajuste | Valor |
 |---|---|
-| `rates_server.py` | Lógica central: scraping, cálculos, historial |
-| `fetch_rates.py` | Script de una sola ejecución para GitHub Actions |
-| `src/full.liquid` | Markup vista completa con gráfica Highcharts |
-| `src/quadrant.liquid` | Markup vista cuadrante (datos clave sin gráfica) |
-| `data/output.json` | JSON generado automáticamente, consumido por TRMNL |
-| `data/rates_history.csv` | Historial diario de tasas BCV y promedios Binance |
-| `data/binance_samples.csv` | Muestras intradía de Binance (cada ~5 min) |
+| Strategy | Polling |
+| Polling Verb | GET |
+| Polling URL | [JSON público de tasas](https://raw.githubusercontent.com/vhurdaneta/trmnl-bcv-usdt/master/data/output.json) |
+| Intervalo sugerido | 15 minutos |
 
----
+Copia esta dirección en el campo **Polling URL**.
 
-## 📊 Datos que muestra
-
-### Vista completa (`full`)
-- **BCV USD/VES** — Tasa oficial + EUR + variación % vs última tasa diferente
-- **USDT Ahora** — Mediana de 100 anuncios P2P en tiempo real (BUY y SELL)
-- **USDT Prom. Día** — Promedio acumulado del día + contador de muestras
-- **Brecha %** — `(USDT - BCV) / BCV × 100`
-- **Gráfica de tendencia** — BCV, USDT promedio y brecha % en los últimos 30 días con ejes calibrados
-
-### Vista cuadrante (`quadrant`)
-- BCV USD/VES
-- USDT P2P (mediana)
-- Brecha %
-- Variación BCV
-
----
-
-## ⚙️ Lógica del BCV
-
-La publicación de la tasa del dólar según el Banco Central de Venezuela tiene un comportamiento particular:
-
-- Publica la tasa del **día hábil siguiente** alrededor de las **5–6 PM** del día anterior
-- Para evitar que la tasa "de mañana" contamine el registro de hoy, **el script solo consulta el BCV entre las 3AM y 8AM VET**
-- Fuera de esa ventana horaria, usa la última tasa conocida del CSV
-- El cambio % se calcula contra la **última tasa diferente**, no simplemente contra ayer — esto maneja correctamente fines de semana y feriados donde la tasa no cambia
-
----
-
-## 🚀 Instalación y configuración
-
-### Requisitos
-- Cuenta en [TRMNL](https://usetrmnl.com)
-- Cuenta en [GitHub](https://github.com)
-
-### Pasos
-
-**1. Fork o clona este repositorio**
-```bash
-git clone https://github.com/vhurdaneta/trmnl-bcv-usdt.git
-```
-
-**2. Activa GitHub Actions**
-
-El workflow `.github/workflows/update_rates.yml` corre automáticamente cada ~5 minutos y actualiza `data/output.json`.
-
-**3. Copia el Polling URL**
-
-```
+```text
 https://raw.githubusercontent.com/vhurdaneta/trmnl-bcv-usdt/master/data/output.json
 ```
 
-**4. Configura el plugin en TRMNL**
+En el editor de TRMNL, pega [full.liquid](src/full.liquid) en la vista completa y [quadrant.liquid](src/quadrant.liquid) en la vista de cuadrante. Si publicas desde tu propio repositorio, sustituye el propietario, el nombre y la rama en la URL.
 
-- Strategy: `Polling`
-- Polling URL: la URL del paso anterior
-- Polling Verb: `GET`
-- Refresh interval: `Every 15 mins`
+## Cómo interpretar las cifras
 
-**5. Pega el markup**
+- **BCV.** La ventana de consulta comienza a las 00:00 y termina antes de las 14:00, hora de Venezuela (UTC−4). Fuera de esa ventana, el programa reutiliza la última tasa guardada. Los límites se definen en [rates_server.py](rates_server.py) mediante `BCV_FETCH_HOUR_START` y `BCV_FETCH_HOUR_END`.
+- **USDT.** Se analizan hasta 100 anuncios por lado en Binance P2P. Las medianas de compra y venta representan ofertas disponibles en el momento de la consulta. El promedio diario reúne las muestras del día.
+- **Brecha.** Se calcula como `(USDT − BCV) / BCV × 100` para el dólar, con ambas cifras expresadas en bolívares.
+- **Variación.** Se compara con la última tasa distinta para evitar que varios días con el mismo valor oculten el último movimiento.
 
-Copia el contenido de `src/full.liquid` en el editor de markup de TRMNL (vista Full). Opcionalmente `src/quadrant.liquid` para la vista cuadrante.
+## Prueba local
 
----
+Usa una copia independiente del repositorio. En Windows, desde la raíz del proyecto en PowerShell, ejecuta estos comandos con Python 3.
 
-## 📁 Estructura del repositorio
-
-```
-trmnl-bcv-usdt/
-├── .github/
-│   └── workflows/
-│       └── update_rates.yml      # GitHub Actions
-├── assets/
-│   └── preview.png               # Screenshot del plugin
-├── data/
-│   ├── output.json               # JSON generado automáticamente
-│   ├── rates_history.csv         # Historial diario
-│   └── binance_samples.csv       # Muestras intradía Binance
-├── src/
-│   ├── full.liquid               # Vista completa TRMNL
-│   ├── quadrant.liquid           # Vista cuadrante TRMNL
-│   ├── half_horizontal.liquid
-│   ├── half_vertical.liquid
-│   ├── settings.yml
-│   └── shared.liquid
-├── fetch_rates.py                # Entry point para GitHub Actions
-├── rates_server.py               # Lógica principal
-└── .gitignore
+```powershell
+py -3 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install requests beautifulsoup4 urllib3
+& .\.venv\Scripts\python.exe fetch_rates.py
+& .\.venv\Scripts\python.exe -m json.tool data/output.json > $null
 ```
 
----
-
-## 🛠️ Desarrollo local
+En Linux o macOS, desde la raíz del proyecto con Python 3, ejecuta lo siguiente.
 
 ```bash
-# Instalar dependencias
-pip install requests beautifulsoup4 urllib3
-
-# Correr una vez (genera data/output.json)
-python fetch_rates.py
-
-# Correr como servidor HTTP local
-python rates_server.py
-# → http://localhost:8000/summary.json
+python3 -m venv .venv
+.venv/bin/python -m pip install requests beautifulsoup4 urllib3
+.venv/bin/python fetch_rates.py
+.venv/bin/python -m json.tool data/output.json > /dev/null
 ```
 
-Para probar con Docker:
+La prueba consulta las fuentes externas y puede modificar el JSON y los CSV locales. Revisa los cambios antes de publicar. Para probar el servidor local, ejecuta `.venv/bin/python rates_server.py` y abre [el resumen local](http://localhost:8000/summary.json).
+
+Para previsualizar las plantillas desde la raíz del repositorio con Docker en Bash, usa este comando.
+
 ```bash
-docker run --rm -p 4567:4567 -v ${PWD}:/plugin trmnl/trmnlp serve
+docker run --rm -p 127.0.0.1:4567:4567 -v "$PWD:/plugin" trmnl/trmnlp serve
 ```
 
----
+## Operación y diagnóstico
 
-## 📝 Notas sobre Venezuela
+| Si observas esto | Qué revisar |
+|---|---|
+| El JSON local dejó de cambiar | Comprueba cron, los registros de ejecución y la respuesta de cada fuente. |
+| El JSON local está al día y el público quedó atrás | Compara el archivo generado con el de GitHub y revisa los errores de publicación. |
+| El JSON público está al día y TRMNL muestra cifras anteriores | Comprueba la URL, el último sondeo y la última sincronización de la pantalla. |
+| Cambia USDT y el BCV sigue igual | Verifica la ventana de consulta y la fecha de la última tasa oficial disponible. |
 
-- El **BCV** es el tipo de cambio oficial, publicado cada día hábil
-- El **mercado P2P de Binance** refleja el precio real al que la gente compra y vende dólares
-- La **brecha cambiaria** entre ambos es un indicador clave de la economía informal
-- Los fines de semana y feriados bancarios la tasa BCV no cambia — el plugin lo maneja correctamente
+Mantén un solo proceso encargado de publicar los datos. Si reactivas un flujo de GitHub Actions, evita que coincida con el proceso de Lightsail sobre la misma rama. Conserva las credenciales fuera del repositorio y publica únicamente información apta para acceso público.
 
----
+## Archivos principales
 
-## 📄 Licencia
+| Archivo | Función |
+|---|---|
+| [fetch_rates.py](fetch_rates.py) | Ejecuta un ciclo y escribe el resumen JSON. |
+| [rates_server.py](rates_server.py) | Consulta las fuentes, calcula los indicadores y prepara el historial. |
+| [data/rates_history.csv](data/rates_history.csv) | Serie diaria. |
+| [data/binance_samples.csv](data/binance_samples.csv) | Muestras intradía. |
+| [src/](src/) | Plantillas Liquid de TRMNL. |
 
-MIT — libre de usar, modificar y distribuir.
+## Licencia
 
----
-
-*Hecho con ❤️ para la comunidad venezolana.*
+MIT. Hecho para la comunidad venezolana.
