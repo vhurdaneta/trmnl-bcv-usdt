@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T03:10:02-04:00",
+  "updated_at": "2026-12-28T03:15:02-04:00",
   "bcv": {
     "usd_ves": 949.2226,
     "eur_ves": 1012.83000642,
@@ -8,28 +8,28 @@
   "binance_prices": {
     "buy_now": {
       "count": 100,
-      "median": 1102.2,
-      "average": 1102.17243,
+      "median": 1102.0,
+      "average": 1102.26312,
       "min": 1097.99,
       "max": 1105.5
     },
     "sell_now": {
       "count": 100,
       "median": 1090.0,
-      "average": 1090.15575,
+      "average": 1090.08844,
       "min": 1086.0,
       "max": 1100.0
     },
     "day_avg": {
-      "count": 31,
-      "buy_avg": 1101.8900322580646,
-      "sell_avg": 1090.8419516129031,
+      "count": 32,
+      "buy_avg": 1101.89346875,
+      "sell_avg": 1090.815640625,
       "buy_min": 1101.0,
       "buy_max": 1102.562,
       "sell_min": 1090.0,
       "sell_max": 1092.0,
       "first_sample_at": "2026-12-28T00:00:06-04:00",
-      "last_sample_at": "2026-12-28T03:05:06-04:00"
+      "last_sample_at": "2026-12-28T03:15:05-04:00"
     }
   },
   "top_ads": {
@@ -363,11 +363,11 @@
       "date": "2026-12-28",
       "bcv_usd_ves": "949.2226",
       "bcv_eur_ves": "1012.83000642",
-      "usdt_buy_avg": "1101.8900322580646",
-      "usdt_sell_avg": "1090.8419516129031",
-      "samples_count": "31",
+      "usdt_buy_avg": "1101.89346875",
+      "usdt_sell_avg": "1090.815640625",
+      "samples_count": "32",
       "first_sample_at": "2026-12-28T00:00:06-04:00",
-      "last_sample_at": "2026-12-28T03:05:06-04:00"
+      "last_sample_at": "2026-12-28T03:15:05-04:00"
     }
   ],
   "change": {
@@ -375,7 +375,7 @@
       "pct": 0.026997794653217996
     },
     "usdt_buy_avg": {
-      "pct": -0.9880945254273182
+      "pct": -0.9877857345273985
     }
   },
   "chart": {
@@ -515,7 +515,7 @@
   "warning": null,
   "error": null,
   "brecha": {
-    "now_pct": 16.11607224691026,
-    "day_avg_pct": 16.08341734152395
+    "now_pct": 16.09500237352123,
+    "day_avg_pct": 16.08377937377386
   }
 }
